@@ -19,7 +19,7 @@ O **Encontro Esportes** nasceu desse problema: um app onde as pessoas montam um 
 ## 🚧 Status do projeto
 
 - ✅ **Backend concluído:** os módulos de **perfil, busca, conexões, esportes e partidas** estão implementados e cobrem todas as histórias de usuário do [`PLANEJAMENTO.md`](PLANEJAMENTO.md).
-- 🚧 **Front-end em desenvolvimento:** já é possível criar uma conta, entrar como um usuário e acessar a página inicial. As telas de perfil, busca e partidas são as próximas.
+- 🚧 **Front-end em desenvolvimento:** já é possível criar uma conta, entrar como um usuário, acessar a página inicial e gerenciar o próprio perfil (ver, editar, excluir a conta e adicionar ou remover esportes). As telas de busca, conexões e partidas são as próximas.
 - 🗓️ **Próximas etapas:** conteinerização, deploy, CI/CD e autenticação (ver [roadmap](#-roadmap)).
 
 ## 🛠️ Tecnologias
@@ -92,7 +92,8 @@ encontro-esportes-app/
 - [x] Cadastro de usuário com as mensagens de erro da API exibidas abaixo de cada campo
 - [x] Página inicial protegida (redireciona quem não entrou) com opção de sair
 - [x] Visual base responsivo, com cores centralizadas em variáveis CSS
-- [ ] Perfil (ver, editar, excluir e gerenciar esportes)
+- [x] Perfil: ver os dados, editar com o formulário já preenchido e excluir a conta com confirmação
+- [x] Esportes do perfil: listar, adicionar (catálogo carregado da API) e remover
 - [ ] Busca de usuários com filtros
 - [ ] Seguir usuários e ver seguidores
 - [ ] Página inicial com as partidas de quem eu sigo
@@ -253,7 +254,9 @@ Content-Type: application/json
 - **`@Transactional` em operações com várias escritas** (excluir conta, criar e cancelar partida): ou todas as alterações acontecem, ou nenhuma.
 - **CORS configurado com uma lista de origens permitidas**: a API aceita requisições do front-end e recusa as de outros sites.
 - **Front-end sem frameworks**: HTML, CSS e JavaScript puros, para dominar os fundamentos (requisições HTTP com `fetch`, manipulação do DOM e eventos) antes de adotar uma biblioteca.
-- **Uma única fonte para as regras de validação**: o formulário desativa a validação do navegador (`novalidate`) e exibe as mensagens que vêm da API, campo a campo. Assim as regras ficam só no backend e não precisam ser mantidas em dois lugares.
+- **Uma única fonte para as regras de validação**: o formulário desativa a validação do navegador (`novalidate`) e exibe as mensagens que vêm da API, campo a campo. Assim as regras ficam só no backend e não precisam ser mantidas em dois lugares. Campos deixados em branco são enviados como `null`, para que a API responda com a mensagem de validação do campo.
+- **Listas sempre vindas da API**: o catálogo de esportes do formulário é carregado do endpoint `/esportes`, então um esporte novo no banco aparece na tela sem alterar o HTML.
+- **Confirmação antes de ações irreversíveis**: excluir a conta ou remover um esporte pede confirmação ao usuário.
 
 ## ▶️ Como rodar
 
