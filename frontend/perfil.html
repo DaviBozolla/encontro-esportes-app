@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="compartilhado/base.css">
+    <title>Meu Perfil - Encontro Esportes</title>
+</head>
+<body>
+    <main class="container">
+        <a href="inicio.html">Voltar</a>
+        <h1>Meu perfil</h1>
+
+        <section class="card formulario">
+            <p><strong>Nome:</strong> <span id="perfil-nome"></span></p>
+            <p><strong>E-mail:</strong> <span id="perfil-email"></span></p>
+            <p><strong>Nascimento:</strong> <span id="perfil-nascimento"></span></p>
+            <p><strong>Localização:</strong> <span id="perfil-localizacao"></span></p>
+            <p><strong>Gênero:</strong> <span id="perfil-genero"></span></p>
+        </section>
+
+        <h2>Editar Perfil</h2>
+        <form id="form-editar" class="card formulario" novalidate>
+            <label>Nome: 
+                <input type="text" name="nome">
+                <small class="erro" id="erro-nome"></small>
+            </label>
+            <label>Data Nascimento:
+                <input type="date" name="dataNascimento">
+                <small class="erro" id="erro-dataNascimento"></small>
+            </label>
+            <label>Localização:
+                <input type="text" name="localizacao">
+                <small class="erro" id="erro-localizacao"></small>
+            </label>
+            <label>Gênero:
+                <select name="genero">
+                    <option value="">Prefiro não dizer</option>
+                    <option value="MASCULINO">Masculino</option>
+                    <option value="FEMININO">Feminino</option>
+                    <option value="OUTRO">Outro</option>
+                </select>
+            </label>
+
+            <p id="erro-geral" class="erro"></p>
+            <p id="sucesso"></p>
+            <button type="submit">Salvar</button>
+        </form>
+
+        <h2>Meus esportes</h2>
+        <ul id="lista-esportes" class="lista"></ul>
+
+        <br>
+        <form id="form-esporte" class="card formulario" novalidate>
+            <label>Esporte:
+                <select name="esporteId" id="select-esportes">
+                    <option value="">Escolha um esporte</option>
+                </select>
+                <small class="erro" id="erro-esporteId"></small>
+            </label>
+            <label>Nível:
+                <select name="nivel">
+                    <option value="">Escolha um nível</option>
+                    <option value="INICIANTE">Iniciante</option>
+                    <option value="INTERMEDIARIO">Intermediário</option>
+                    <option value="AVANCADO">Avançado</option>
+                </select>
+                <small class="erro" id="erro-nivel"></small>
+            </label>
+            <label>Pratica desde (opcional)
+                <input type="date" name="praticaDesde">
+                <small class="erro" id="erro-praticaDesde"></small>
+            </label>
+
+            <p id="erro-esporte-geral" class="erro"></p>
+            <button type="submit">Adicionar esporte</button>
+        </form>
+
+        <h2>Zona de perigo</h2>
+        <button id="botao-excluir" class="botao-perigo">Excluir minha conta</button>
+    </main>
+
+    <script src="compartilhado/sessao.js"></script>
+    <script src="perfil.js"></script>
+</body>
+</html>

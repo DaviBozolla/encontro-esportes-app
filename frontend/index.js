@@ -36,7 +36,7 @@ formCadastro.addEventListener("submit", async (evento) => {
     });
 
     const corpo = await resposta.json();
-
+    
     for(const elemento of document.querySelectorAll(".erro")) {
         elemento.textContent = "";
     }
@@ -51,7 +51,7 @@ formCadastro.addEventListener("submit", async (evento) => {
         document.getElementById("erro-geral").textContent = corpo.erro
     } else {
         for (const campo in corpo) {
-            document.getElementById("erro-" + campo).textContent = corpo[campo];  
+            document.getElementById("erro-" + campo).textContent = corpo[campo];    
         }
     }
 })

@@ -93,3 +93,7 @@ input, select {
     color: var(--cor-erro);
     font-weight: normal;
 }
+
+.botao-perigo {
+    background-color: var(--cor-erro);
+}
