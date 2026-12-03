@@ -19,7 +19,7 @@ O **Encontro Esportes** nasceu desse problema: um app onde as pessoas montam um 
 ## 🚧 Status do projeto
 
 - ✅ **Backend concluído:** os módulos de **perfil, busca, conexões, esportes e partidas** estão implementados e cobrem todas as histórias de usuário do [`PLANEJAMENTO.md`](PLANEJAMENTO.md).
-- 🚧 **Front-end em desenvolvimento:** já é possível criar uma conta, entrar como um usuário, acessar a página inicial e gerenciar o próprio perfil (ver, editar, excluir a conta e adicionar ou remover esportes). As telas de busca, conexões e partidas são as próximas.
+- 🚧 **Front-end em desenvolvimento:** já é possível criar uma conta, entrar como um usuário, gerenciar o próprio perfil e esportes, buscar pessoas com filtros, seguir e gerenciar conexões, ver na página inicial as partidas de quem você segue e criar partidas. Faltam os detalhes da partida (entrar, sair, cancelar), a tela "Minhas partidas" e o acabamento.
 - 🗓️ **Próximas etapas:** conteinerização, deploy, CI/CD e autenticação (ver [roadmap](#-roadmap)).
 
 ## 🛠️ Tecnologias
@@ -94,10 +94,12 @@ encontro-esportes-app/
 - [x] Visual base responsivo, com cores centralizadas em variáveis CSS
 - [x] Perfil: ver os dados, editar com o formulário já preenchido e excluir a conta com confirmação
 - [x] Esportes do perfil: listar, adicionar (catálogo carregado da API) e remover
-- [ ] Busca de usuários com filtros
-- [ ] Seguir usuários e ver seguidores
-- [ ] Página inicial com as partidas de quem eu sigo
-- [ ] Criar partida, ver detalhes, entrar, sair e cancelar
+- [x] Busca de usuários com filtros combináveis, sem mostrar o próprio usuário
+- [x] Seguir usuários direto pela busca (o botão já mostra "Seguindo" para quem o usuário segue)
+- [x] Tela de conexões: quem eu sigo e quem me segue, com contagem, deixar de seguir e remover seguidor
+- [x] Página inicial com as próximas partidas de quem eu sigo, com data por extenso e vagas preenchidas
+- [x] Criar partida, com as mensagens de erro da API em cada campo
+- [ ] Detalhes da partida: inscritos, entrar, sair e cancelar
 - [ ] Minhas partidas
 
 ## 🗂️ Modelo de dados
@@ -256,7 +258,11 @@ Content-Type: application/json
 - **Front-end sem frameworks**: HTML, CSS e JavaScript puros, para dominar os fundamentos (requisições HTTP com `fetch`, manipulação do DOM e eventos) antes de adotar uma biblioteca.
 - **Uma única fonte para as regras de validação**: o formulário desativa a validação do navegador (`novalidate`) e exibe as mensagens que vêm da API, campo a campo. Assim as regras ficam só no backend e não precisam ser mantidas em dois lugares. Campos deixados em branco são enviados como `null`, para que a API responda com a mensagem de validação do campo.
 - **Listas sempre vindas da API**: o catálogo de esportes do formulário é carregado do endpoint `/esportes`, então um esporte novo no banco aparece na tela sem alterar o HTML.
-- **Confirmação antes de ações irreversíveis**: excluir a conta ou remover um esporte pede confirmação ao usuário.
+- **Confirmação antes de ações irreversíveis**: excluir a conta, remover um esporte, deixar de seguir e remover um seguidor pedem confirmação ao usuário.
+- **Proteção contra XSS no front-end**: dados digitados por usuários (nomes, local e descrição das partidas) são inseridos na tela com `textContent`, nunca com `innerHTML`, para que nenhum HTML ou script injetado seja executado.
+- **Filtros de busca montados com `URLSearchParams`**: só os campos preenchidos entram na URL, e acentos e espaços são codificados automaticamente.
+- **Uma requisição em vez de N**: para saber quais resultados da busca o usuário já segue, a lista de quem ele segue é buscada uma única vez e comparada pelos ids, em vez de uma requisição por pessoa.
+- **A tela sempre reflete o banco**: depois de remover algo, a lista é recarregada da API em vez de apagar o item só na tela, mantendo contagens e mensagens de lista vazia corretas.
 
 ## ▶️ Como rodar
 
