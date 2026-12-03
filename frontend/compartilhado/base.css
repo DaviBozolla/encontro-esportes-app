@@ -41,6 +41,11 @@ button:hover {
     background-color: var(--cor-primaria-escura);
 }
 
+button:disabled {
+    background-color: var(--cor-texto-suave);
+    cursor: default;
+}
+
 .card {
     background-color: var(--cor-card);
     border-radius: var(--raio);

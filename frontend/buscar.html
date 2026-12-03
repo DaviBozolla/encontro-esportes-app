@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="compartilhado/base.css">
+    <title>Buscar Pessoas</title>
+</head>
+<body>
+    <main class="container">
+        <a href="inicio.html">Voltar</a>
+        <h1>Buscar Pessoas</h1>
+
+        <form id="form-busca" class="card formulario" novalidate>
+            <label>Nome:
+                <input type="text" name="nome">
+            </label>
+            <label>Localização:
+                <input type="text" name="localizacao">
+            </label>
+            <label>Gênero:
+                <select name="genero">
+                    <option value="">Qualquer</option>
+                    <option value="MASCULINO">Masculino</option>
+                    <option value="FEMININO">Feminino</option>
+                    <option value="OUTRO">Outro</option>
+                </select>
+            </label>
+            <label>Esporte:
+                <select name="esporteId" id="select-esportes">
+                    <option value="">Qualquer</option>
+                </select>
+            </label>
+            <label>Idade mínima: 
+                <input type="number" name="idadeMin" min="0">
+            </label>
+            <label>Idade máxima:
+                <input type="number" name="idadeMax" min="0">
+            </label>
+
+            <p id="erro-busca" class="erro"></p>
+            <button type="submit">Buscar</button>
+        </form>
+
+        <h2>Resultados</h2>
+        <ul id="lista-resultados" class="lista"></ul>
+    </main>
+
+    <script src="compartilhado/sessao.js"></script>
+    <script src="buscar.js"></script>
+</body>
+</html>
