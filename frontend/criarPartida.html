@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="compartilhado/base.css">
+    <title>Criar partida - Encontro Esportes</title>
+</head>
+<body>
+    <main class="container">
+        <a href="inicio.html">Voltar</a>
+        <h1>Criar partida</h1>
+
+        <form id="form-partida" class="card formulario" novalidate>
+            <label>Esporte:
+                <select name="esporteId" id="select-esportes">
+                    <option value="">Escolha um esporte</option>
+                </select>
+                <small class="erro" id="erro-esporteId"></small>
+            </label>
+            <label>Local:
+                <input type="text" name="local">
+                <small class="erro" id="erro-local"></small>
+            </label>
+            <label>Data e hora:
+                <input type="datetime-local" name="dataHora">
+                <small class="erro" id="erro-dataHora"></small>
+            </label>
+            <label>Máximo de participantes (contando você):
+                <input type="number" name="maxParticipantes" min="2">
+                <small class="erro" id="erro-maxParticipantes"></small>
+            </label>
+            <label>Descrição (opcional):
+                <input type="text" name="descricao" maxlength="255">
+                <small class="erro" id="erro-descricao"></small>
+            </label>
+
+            <p id="erro-geral" class="erro"></p>
+            <p id="sucesso"></p>
+            <button type="submit">Criar partida</button>
+        </form>
+    </main>
+
+    <script src="compartilhado/sessao.js"></script>
+    <script src="criarPartida.js"></script>
+</body>
+</html>
