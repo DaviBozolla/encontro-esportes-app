@@ -34,7 +34,7 @@ O **Encontro Esportes** nasceu desse problema: um app onde as pessoas montam um 
 
 **Front-end**
 - **HTML5** e **CSS3** (variáveis CSS, Flexbox, layout responsivo)
-- **JavaScript puro**, sem frameworks (Fetch API, manipulação do DOM, `localStorage`)
+- **JavaScript puro**, sem frameworks
 
 **Ferramentas**
 - **Postman** (testes manuais da API)
@@ -252,17 +252,11 @@ Content-Type: application/json
 - **Tratamento global de erros** com `@RestControllerAdvice`: validação, regras de negócio, parâmetros com tipo inválido e JSON malformado sempre retornam um JSON limpo e com o status HTTP correto, sem expor stack traces.
 - **Status HTTP semânticos**: `201` ao criar, `204` ao remover, `400` para dados inválidos, `403` para falta de permissão, `404` para recurso inexistente e `409` para conflitos (e-mail já cadastrado, inscrição duplicada, partida lotada).
 - **Busca com filtros opcionais em uma única consulta JPQL**, usando o padrão `(:filtro IS NULL OR ...)`. O filtro por esporte usa `EXISTS` em vez de `JOIN`, para que um usuário com vários esportes não apareça repetido. A mesma técnica monta a página inicial (partidas cujo criador é seguido pelo usuário).
-- **Integridade dos dados em duas camadas**: o service verifica as regras e retorna erros amigáveis, e o banco garante as mesmas regras com `UNIQUE` e chaves estrangeiras.
 - **`@Transactional` em operações com várias escritas** (excluir conta, criar e cancelar partida): ou todas as alterações acontecem, ou nenhuma.
-- **CORS configurado com uma lista de origens permitidas**: a API aceita requisições do front-end e recusa as de outros sites.
 - **Front-end sem frameworks**: HTML, CSS e JavaScript puros, para dominar os fundamentos (requisições HTTP com `fetch`, manipulação do DOM e eventos) antes de adotar uma biblioteca.
-- **Uma única fonte para as regras de validação**: o formulário desativa a validação do navegador (`novalidate`) e exibe as mensagens que vêm da API, campo a campo. Assim as regras ficam só no backend e não precisam ser mantidas em dois lugares. Campos deixados em branco são enviados como `null`, para que a API responda com a mensagem de validação do campo.
 - **Listas sempre vindas da API**: o catálogo de esportes do formulário é carregado do endpoint `/esportes`, então um esporte novo no banco aparece na tela sem alterar o HTML.
 - **Confirmação antes de ações irreversíveis**: excluir a conta, remover um esporte, deixar de seguir e remover um seguidor pedem confirmação ao usuário.
 - **Proteção contra XSS no front-end**: dados digitados por usuários (nomes, local e descrição das partidas) são inseridos na tela com `textContent`, nunca com `innerHTML`, para que nenhum HTML ou script injetado seja executado.
-- **Filtros de busca montados com `URLSearchParams`**: só os campos preenchidos entram na URL, e acentos e espaços são codificados automaticamente.
-- **Uma requisição em vez de N**: para saber quais resultados da busca o usuário já segue, a lista de quem ele segue é buscada uma única vez e comparada pelos ids, em vez de uma requisição por pessoa.
-- **A tela sempre reflete o banco**: depois de remover algo, a lista é recarregada da API em vez de apagar o item só na tela, mantendo contagens e mensagens de lista vazia corretas.
 
 ## ▶️ Como rodar
 
