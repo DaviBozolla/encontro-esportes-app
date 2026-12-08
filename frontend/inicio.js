@@ -31,7 +31,7 @@ async function carregarFeed() {
         li.className = "card card-partida";
 
         const tituloPartida = document.createElement("h3");
-        tituloPartida.textContent = `${partida.esporte} - ${partida.criador}`;
+        tituloPartida.textContent = `${partida.esporte} por ${partida.criador}`;
         li.appendChild(tituloPartida);
 
         const data = document.createElement("p");
@@ -53,6 +53,12 @@ async function carregarFeed() {
             descricao.className = "texto-suave";
             li.appendChild(descricao);
         }
+
+        const a = document.createElement("a");
+        a.href = `partida.html?id=${partida.id}`;
+        a.textContent = "Ver detalhes";
+        li.appendChild(a);
+
         listaPartidas.appendChild(li);
     }
 }

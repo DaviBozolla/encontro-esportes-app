@@ -32,8 +32,7 @@ formPartida.addEventListener("submit", async (evento) => {
     sucesso.textContent = "";
 
     if (resposta.ok) {
-        formPartida.reset();
-        sucesso.textContent = "Partida criada com sucesso!"
+        window.location.href = `partida.html?id=${corpo.id}`;
         return;
     }
 
