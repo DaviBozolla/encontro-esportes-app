@@ -27,38 +27,7 @@ async function carregarFeed() {
     }
 
     for (const partida of partidas) {
-        const li = document.createElement("li");
-        li.className = "card card-partida";
-
-        const tituloPartida = document.createElement("h3");
-        tituloPartida.textContent = `${partida.esporte} por ${partida.criador}`;
-        li.appendChild(tituloPartida);
-
-        const data = document.createElement("p");
-        const dataFormatada = new Date(partida.dataHora).toLocaleString("pt-BR", {dateStyle: "full", timeStyle: "short"});
-        data.textContent = dataFormatada; 
-        li.appendChild(data);
-
-        const local = document.createElement("p");
-        local.textContent = `Local: ${partida.local}`;
-        li.appendChild(local);
-
-        const vagas = document.createElement("p");
-        vagas.textContent = `Vagas: ${partida.participantes}/${partida.maxParticipantes} confirmados`;
-        li.appendChild(vagas);
-
-        if (partida.descricao !== null) {
-            const descricao = document.createElement("p");
-            descricao.textContent = partida.descricao;
-            descricao.className = "texto-suave";
-            li.appendChild(descricao);
-        }
-
-        const a = document.createElement("a");
-        a.href = `partida.html?id=${partida.id}`;
-        a.textContent = "Ver detalhes";
-        li.appendChild(a);
-
+        const li = criarCardPartida(partida);
         listaPartidas.appendChild(li);
     }
 }
