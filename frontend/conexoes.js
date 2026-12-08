@@ -3,12 +3,20 @@ const usuario = usuarioLogado();
 if (usuario == null) {
     window.location.href = "index.html";
 } else {
-    carregarSeguindo();
+    const tipo = new URLSearchParams(window.location.search).get("tipo");
+
+    if (tipo === "seguidores") {
+        document.getElementById("seguindo-secao").hidden = true;
+    } else {
+        document.getElementById("seguidores-secao").hidden = true;     
+    }
+    
     carregarSeguidores();
+    carregarSeguindo();
 }
 
 async function carregarSeguindo() {
-    const resposta = await fetch(`http://localhost:8080/usuarios/${usuario.id}/seguindo`);
+    const resposta = await fetch(`${API}/usuarios/${usuario.id}/seguindo`);
     const seguindo = await resposta.json();
 
     const listaSeguindo = document.getElementById("lista-seguindo");
@@ -39,7 +47,7 @@ async function carregarSeguindo() {
                 return;
             }
 
-            const resposta = await fetch(`http://localhost:8080/usuarios/${usuario.id}/seguindo/${pessoaSeguida.id}`, {
+            const resposta = await fetch(`${API}/usuarios/${usuario.id}/seguindo/${pessoaSeguida.id}`, {
                 method: "DELETE"
             });
 
@@ -51,7 +59,7 @@ async function carregarSeguindo() {
 }
 
 async function carregarSeguidores() {
-    const resposta = await fetch(`http://localhost:8080/usuarios/${usuario.id}/seguidores`);
+    const resposta = await fetch(`${API}/usuarios/${usuario.id}/seguidores`);
     const seguidores = await resposta.json();
 
     const listaSeguidores = document.getElementById("lista-seguidores");
@@ -83,7 +91,7 @@ async function carregarSeguidores() {
                 return;
             }
 
-            const resposta = await fetch(`http://localhost:8080/usuarios/${usuario.id}/seguidores/${seguidor.id}`, {
+            const resposta = await fetch(`${API}/usuarios/${usuario.id}/seguidores/${seguidor.id}`, {
                 method: "DELETE"
             });
             

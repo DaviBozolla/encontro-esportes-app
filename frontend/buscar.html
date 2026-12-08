@@ -8,10 +8,11 @@
 </head>
 <body>
     <main class="container">
-        <a href="inicio.html">Voltar</a>
+        <a href="inicio.html" class="botao-voltar" title="Voltar" aria-label="Voltar">←</a>
         <h1>Buscar Pessoas</h1>
 
-        <form id="form-busca" class="card formulario" novalidate>
+        <button id="botao-filtros" type="button">Filtros</button>
+        <form id="form-busca" class="card formulario" hidden novalidate>
             <label>Nome:
                 <input type="text" name="nome">
             </label>
@@ -46,6 +47,7 @@
         <ul id="lista-resultados" class="lista"></ul>
     </main>
 
+    <script src="compartilhado/config.js"></script>
     <script src="compartilhado/sessao.js"></script>
     <script src="compartilhado/esportes.js"></script>
     <script src="buscar.js"></script>

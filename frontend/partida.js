@@ -20,7 +20,7 @@ async function carregarTela() {
 }
 
 async function carregarPartida() {
-    const resposta = await fetch(`http://localhost:8080/partidas/${partidaId}`);
+    const resposta = await fetch(`${API}/partidas/${partidaId}`);
     const partida = await resposta.json();
 
     if (!resposta.ok) {
@@ -41,7 +41,7 @@ async function carregarPartida() {
 }
 
 async function carregarInscritos() {
-    const resposta = await fetch(`http://localhost:8080/partidas/${partidaId}/participantes`);
+    const resposta = await fetch(`${API}/partidas/${partidaId}/participantes`);
     const participantes = await resposta.json();
 
     const listaInscritos = document.getElementById("lista-inscritos");
@@ -76,7 +76,7 @@ function mostrarBotao(partida, idsInscritos) {
                 return;
             }
 
-            const resposta = await fetch(`http://localhost:8080/usuarios/${usuario.id}/partidas/${partidaId}`, {
+            const resposta = await fetch(`${API}/usuarios/${usuario.id}/partidas/${partidaId}`, {
                 method: "DELETE"
             });
 
@@ -95,7 +95,7 @@ function mostrarBotao(partida, idsInscritos) {
                 return;
             }
 
-            const resposta = await fetch(`http://localhost:8080/partidas/${partidaId}/participantes/${usuario.id}`, {
+            const resposta = await fetch(`${API}/partidas/${partidaId}/participantes/${usuario.id}`, {
                 method: "DELETE"
             });
 
@@ -110,7 +110,7 @@ function mostrarBotao(partida, idsInscritos) {
         botao.textContent = "Entrar na partida";
 
         botao.addEventListener("click", async (event) => {
-            const resposta = await fetch(`http://localhost:8080/partidas/${partidaId}/participantes/${usuario.id}`, {
+            const resposta = await fetch(`${API}/partidas/${partidaId}/participantes/${usuario.id}`, {
                 method: "POST",
             });
 

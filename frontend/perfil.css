@@ -1,0 +1,14 @@
+.totais {
+    display: flex;
+    gap: 24px; 
+}
+
+.totais a {
+    color: var(--cor-texto);
+    text-decoration: none;
+}
+
+.totais a:hover {
+    color: var(--cor-link);
+}
+

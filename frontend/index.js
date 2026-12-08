@@ -1,5 +1,5 @@
 async function carregarUsuarios() {
-    const resposta = await fetch("http://localhost:8080/usuarios");
+    const resposta = await fetch(`${API}/usuarios`);
     const usuarios = await resposta.json();
     
     const listaUsuarios = document.getElementById("lista-usuarios");
@@ -29,7 +29,7 @@ formCadastro.addEventListener("submit", async (evento) => {
         dados.genero = null;
     }
 
-    const resposta = await fetch("http://localhost:8080/usuarios", {
+    const resposta = await fetch(`${API}/usuarios`, {
         method: "POST",
         headers: { "Content-Type": "application/json"},
         body: JSON.stringify(dados)

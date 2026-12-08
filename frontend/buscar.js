@@ -1,10 +1,23 @@
 const usuario = usuarioLogado();
 const formBusca = document.getElementById("form-busca");
+const botaoFiltros = document.getElementById("botao-filtros");
 
 if (usuario == null) {
     window.location.href = "index.html"
 } else {
     carregarCatalogoEsportes();
+
+    const parametrosUrl = new URLSearchParams(window.location.search);
+
+    const nomePesquisado = parametrosUrl.get("nome");
+    if (nomePesquisado !== null) {
+        formBusca.elements.nome.value = nomePesquisado;
+    } 
+
+    if (parametrosUrl.get("filtros") === "abrir") {
+        formBusca.hidden = false;
+        botaoFiltros.textContent = "Esconder filtros";
+    }
     buscar();
 }
 
@@ -12,6 +25,16 @@ formBusca.addEventListener("submit", (evento) => {
     evento.preventDefault();
     buscar();
 })
+
+botaoFiltros.addEventListener("click", () => {
+    formBusca.hidden = !formBusca.hidden;
+
+    if (formBusca.hidden) {
+        botaoFiltros.textContent = "Filtros";
+    } else {
+        botaoFiltros.textContent = "Esconder filtros";
+    }
+});
 
 async function buscar() {
     const dados = Object.fromEntries(new FormData(formBusca));
@@ -24,7 +47,7 @@ async function buscar() {
     }   
     parametros.append("usuarioId", usuario.id);
 
-    const resposta = await fetch(`http://localhost:8080/usuarios?${parametros}`);
+    const resposta = await fetch(`${API}/usuarios?${parametros}`);
     const corpo = await resposta.json();
 
     document.getElementById("erro-busca").textContent = "";
@@ -36,7 +59,7 @@ async function buscar() {
         return;   
     }
 
-    const respostaSeguindo = await fetch(`http://localhost:8080/usuarios/${usuario.id}/seguindo`);
+    const respostaSeguindo = await fetch(`${API}/usuarios/${usuario.id}/seguindo`);
     const seguindo = await respostaSeguindo.json();
 
     const idsSeguindo = [];
@@ -64,7 +87,7 @@ async function buscar() {
 
         botaoSeguir.addEventListener("click", async (evento) => {
 
-        const resposta = await fetch(`http://localhost:8080/usuarios/${usuario.id}/seguindo/${pessoa.id}`, {
+        const resposta = await fetch(`${API}/usuarios/${usuario.id}/seguindo/${pessoa.id}`, {
             method: "POST",
         });
 

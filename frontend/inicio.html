@@ -4,22 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="compartilhado/base.css">
+    <link rel="stylesheet" href="inicio.css">
     <title>Encontro Esportes</title>
 </head>
 <body>
-    <main class="container">
-        <p id="boas-vindas"></p>
-        <a href="perfil.html">Meu Perfil</a>
-        <a href="buscar.html">Buscar pessoas</a>
-        <a href="conexoes.html">Conexões</a>
-        <a href="criarPartida.html">Criar Partida</a>
-        <a href="minhasPartidas.html">Minhas partidas</a>
-        <button id="botao-sair">Sair</button>
+    <div class="layout">
+        <aside class="barra-lateral">
+            <p id="boas-vindas" class="boas-vindas"></p>
+            <nav class="menu">
+                <a href="perfil.html">Meu Perfil</a>
+                <a href="minhasPartidas.html?tipo=criadas">Partidas Criadas</a>
+                <a href="minhasPartidas.html?tipo=entradas">Partidas Entradas</a>
+            </nav>
+            <button id="botao-sair" class="botao-perigo">Sair</button>
+        </aside>
 
-        <h2>Partidas de quem você segue</h2>
-        <ul id="lista-feed" class="lista"></ul>
-    </main>
+        <main class="conteudo">
+            <form action="buscar.html" class="barra-pesquisa">
+                <input type="search" name="nome" placeholder="Buscar pessoas pelo nome..." aria-label="Buscar pessoas">
+                <button type="submit">Buscar</button>
+                <button type="submit" name="filtros" value="abrir">Filtros</button>
+            </form>
+
+            <h1>Partidas de quem você segue</h1>
+            <ul id="lista-feed" class="lista"></ul>
+        </main>
+    </div>
     
+    <script src="compartilhado/config.js"></script>
     <script src="compartilhado/sessao.js"></script>
     <script src="compartilhado/partidas.js"></script>
     <script src="inicio.js"></script>

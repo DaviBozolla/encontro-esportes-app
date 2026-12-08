@@ -3,11 +3,19 @@ const usuario = usuarioLogado();
 if (usuario === null) {
     window.location.href = "index.html";
 } else {
+    const tipo = new URLSearchParams(window.location.search).get("tipo");
+
+    if (tipo === "criadas") {
+        document.getElementById("secao-entradas").hidden = true
+    } else if (tipo === "entradas") {
+        document.getElementById("secao-criadas").hidden = true
+    }
+
     carregarPartidas();
 }
 
 async function carregarPartidas() {
-    const resposta = await fetch(`http://localhost:8080/usuarios/${usuario.id}/partidas`);
+    const resposta = await fetch(`${API}/usuarios/${usuario.id}/partidas`);
     const partidas = await resposta.json();
 
     const listaCriadas = document.getElementById("lista-criadas");

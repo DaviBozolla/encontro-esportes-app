@@ -1,35 +1,35 @@
 function criarCardPartida(partida) {
     const li = document.createElement("li");
-    li.className = "card card-partida";
+
+    // o card inteiro é um link para os detalhes da partida
+    const card = document.createElement("a");
+    card.className = "card card-partida";
+    card.href = `partida.html?id=${partida.id}`;
+    li.appendChild(card);
 
     const titulo = document.createElement("h3");
     titulo.textContent = `${partida.esporte} por ${partida.criador}`;
-    li.appendChild(titulo);
+    card.appendChild(titulo);
 
-    const data = document.createElement("p")
+    const data = document.createElement("p");
     const dataFormatada = new Date(partida.dataHora).toLocaleString("pt-BR", {dateStyle: "full", timeStyle: "short"});
-    data.textContent = `Data: ${dataFormatada}`; 
-    li.appendChild(data);
+    data.textContent = `Data: ${dataFormatada}`;
+    card.appendChild(data);
 
     const local = document.createElement("p");
     local.textContent = `Local: ${partida.local}`;
-    li.appendChild(local);
+    card.appendChild(local);
 
     const vagas = document.createElement("p");
     vagas.textContent = `Vagas: ${partida.participantes}/${partida.maxParticipantes} confirmados`;
-    li.appendChild(vagas);
+    card.appendChild(vagas);
 
     if (partida.descricao !== null) {
         const descricao = document.createElement("p");
         descricao.textContent = `Descrição: ${partida.descricao}`;
         descricao.className = "texto-suave";
-        li.appendChild(descricao);
+        card.appendChild(descricao);
     }
 
-    const a = document.createElement("a")
-    a.href = `partida.html?id=${partida.id}`;
-    a.textContent = "Ver detalhes";
-    li.appendChild(a);
-     
     return li;
 }

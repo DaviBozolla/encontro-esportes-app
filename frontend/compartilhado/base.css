@@ -1,12 +1,32 @@
 :root {
-    --cor-primaria: #16a34a;
-    --cor-primaria-escura: #15803d;
-    --cor-fundo: #f3f4f6;
-    --cor-card: #ffffff;
-    --cor-texto: #1f2937;
-    --cor-texto-suave: #6b7280;
-    --cor-erro:  #dc2626;
+    color-scheme: dark; /* avisa o navegador: calendário, select e barra de rolagem também no modo escuro */
+
+    --cor-primaria: #3b82f6;
+    --cor-primaria-escura: #2563eb;
+    --cor-link: #6ea8fe;    /* azul claro: texto azul legível no fundo escuro */
+    --gradiente-primario: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    --gradiente-primario-escuro: linear-gradient(135deg, #2563eb, #1e3a8a);
+
+    --cor-lateral: #191a1c;       /* o mais escuro: barra lateral */
+    --cor-fundo: #1e1f22;         /* fundo da página (feed), igual ao editor do IntelliJ */
+    --cor-card: #2b2d30;          /* cards e formulários, um degrau mais claro */
+    --cor-lateral-hover: #393b40; /* link da barra lateral com o mouse em cima */
+    --cor-campo: #1e1f22;         /* fundo dos inputs e selects */
+    --cor-borda: #4e5157;         /* bordas dos campos */
+
+    --cor-texto: #dfe1e5;
+    --cor-texto-lateral: #dfe1e5;
+    --cor-texto-suave: #9da0a8;
+    --cor-desativado: #4e5157;
+
+    --cor-erro: #dc2626;          /* fundo dos botões vermelhos */
+    --cor-erro-escura: #b91c1c;
+    --cor-erro-texto: #f87171;    /* vermelho mais claro para mensagens de erro no fundo escuro */
     --raio: 12px; /* arredondamento dos cantos */
+}
+
+a {
+    color: var(--cor-link);
 }
 
 * {
@@ -41,8 +61,20 @@ button:hover {
     background-color: var(--cor-primaria-escura);
 }
 
+/* botões de ação principal: enviar formulário e links com cara de botão */
+button[type="submit"],
+.botao {
+    background: var(--gradiente-primario);
+}
+
+button[type="submit"]:hover,
+.botao:hover {
+    background: var(--gradiente-primario-escuro);
+}
+
 button:disabled {
-    background-color: var(--cor-texto-suave);
+    background: var(--cor-desativado);
+    color: var(--cor-texto-suave);
     cursor: default;
 }
 
@@ -53,13 +85,22 @@ button:disabled {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .card-partida {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+    color: inherit;          /* o card é um link: sem isso, todo o texto ficaria azul */
+    text-decoration: none;   /* e sublinhado */
+    transition: transform 0.15s, box-shadow 0.15s; /* anima o hover em vez de "pular" */
+}
+
+.card-partida:hover,
+.card-partida:focus-visible {
+    transform: scale(1.02);  /* cresce 2% */
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
 }
 
 .texto-suave {
@@ -100,15 +141,77 @@ label {
 input, select {
     font: inherit;
     padding: 8px 12px;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
+    background-color: var(--cor-campo);
+    color: var(--cor-texto);
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--cor-primaria);
+    border-color: transparent;
 }
 
 .erro {
-    color: var(--cor-erro);
+    color: var(--cor-erro-texto);
     font-weight: normal;
 }
 
 .botao-perigo {
     background-color: var(--cor-erro);
+}
+
+.botao-perigo:hover {
+    background-color: var(--cor-erro-escura);
+}
+
+.botao-voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center; /* centraliza a seta na horizontal */
+    width: 40px;
+    height: 40px;
+    margin-bottom: 16px;
+    border: 1px solid var(--cor-link);
+    border-radius: 50%;      /* 50% = círculo */
+    color: var(--cor-link);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.botao-voltar:hover {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.botao {
+    display: inline-block;
+    color: white;
+    border-radius: var(--raio);
+    padding: 8px 16px;
+    text-decoration: none;
+}
+
+
+.cabecalho-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 0 16px;
+}
+
+.cabecalho-secao h2 {
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .cabecalho-secao {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
 }

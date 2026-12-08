@@ -8,16 +8,22 @@
 </head>
 <body>
     <main class="container">
-        <a href="inicio.html">Voltar</a>
+        <a href="perfil.html" class="botao-voltar" title="Voltar" aria-label="Voltar">←</a>
         <h1>Conexões</h1>
 
-        <h2>Seguindo (<span id="total-seguindo">0</span>)</h2>
-        <ul id="lista-seguindo" class="lista"></ul>
-
-        <h2>Seguidores (<span id="total-seguidores">0</span>)</h2>
-        <ul id="lista-seguidores" class="lista"></ul>
+        <section id="seguindo-secao">
+            <h2>Seguindo (<span id="total-seguindo">0</span>)</h2>
+            <ul id="lista-seguindo" class="lista"></ul>
+        </section>
+        
+        <section id="seguidores-secao">
+            <h2>Seguidores (<span id="total-seguidores">0</span>)</h2>
+            <ul id="lista-seguidores" class="lista"></ul>
+        </section>
+        
     </main>
 
+    <script src="compartilhado/config.js"></script>
     <script src="compartilhado/sessao.js"></script>
     <script src="conexoes.js"></script>
 </body>

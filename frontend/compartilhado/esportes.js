@@ -1,5 +1,5 @@
 async function carregarCatalogoEsportes() {
-    const resposta = await fetch("http://localhost:8080/esportes");
+    const resposta = await fetch(`${API}/esportes`);
     const catalogoEsportes = await resposta.json();
 
     const select = document.getElementById("select-esportes");

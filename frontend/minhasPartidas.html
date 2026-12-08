@@ -8,17 +8,22 @@
 </head>
 <body>
     <main class="container">
-        <a href="inicio.html">Voltar</a>
-        <h1>Minhas partidas</h1>
-        <a href="criarPartida.html">Criar nova partida</a>
+        <a href="inicio.html" class="botao-voltar" title="Voltar" aria-label="Voltar">←</a>
+        <section id="secao-criadas">
+            <div class="cabecalho-secao">
+                <h2>Partidas que criei</h2>
+                <a href="criarPartida.html" class="botao">Criar nova partida</a>
+            </div>
+            <ul id="lista-criadas" class="lista"></ul>
+        </section>
 
-        <h2>Partidas que criei</h2>
-        <ul id="lista-criadas" class="lista"></ul>
-
-        <h2>Partidas que entrei</h2>
-        <ul id="lista-entradas" class="lista"></ul>
+        <section id="secao-entradas">
+            <h2>Partidas que entrei</h2>
+            <ul id="lista-entradas" class="lista"></ul>
+        </section>
     </main>
 
+    <script src="compartilhado/config.js"></script>
     <script src="compartilhado/sessao.js"></script>
     <script src="compartilhado/partidas.js"></script>
     <script src="minhasPartidas.js"></script>

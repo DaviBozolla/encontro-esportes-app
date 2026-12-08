@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="compartilhado/base.css">
+    <link rel="stylesheet" href="perfil.css">
     <title>Meu Perfil - Encontro Esportes</title>
 </head>
 <body>
     <main class="container">
-        <a href="inicio.html">Voltar</a>
+        <a href="inicio.html" class="botao-voltar" title="Voltar" aria-label="Voltar">←</a>
         <h1>Meu perfil</h1>
 
         <section class="card formulario">
@@ -17,35 +18,42 @@
             <p><strong>Nascimento:</strong> <span id="perfil-nascimento"></span></p>
             <p><strong>Localização:</strong> <span id="perfil-localizacao"></span></p>
             <p><strong>Gênero:</strong> <span id="perfil-genero"></span></p>
+            <p class="totais">
+                <a href="conexoes.html?tipo=seguidores"><strong id="total-seguidores">0</strong> seguidores</a>
+                <a href="conexoes.html?tipo=seguindo"><strong id="total-seguindo">0</strong> seguindo</a>
+            </p>
+            <button id="botao-atualizar" type="button">Atualizar</button>
         </section>
 
-        <h2>Editar Perfil</h2>
-        <form id="form-editar" class="card formulario" novalidate>
-            <label>Nome: 
-                <input type="text" name="nome">
-                <small class="erro" id="erro-nome"></small>
-            </label>
-            <label>Data Nascimento:
-                <input type="date" name="dataNascimento">
-                <small class="erro" id="erro-dataNascimento"></small>
-            </label>
-            <label>Localização:
-                <input type="text" name="localizacao">
-                <small class="erro" id="erro-localizacao"></small>
-            </label>
-            <label>Gênero:
-                <select name="genero">
-                    <option value="">Prefiro não dizer</option>
-                    <option value="MASCULINO">Masculino</option>
-                    <option value="FEMININO">Feminino</option>
-                    <option value="OUTRO">Outro</option>
-                </select>
-            </label>
+        <section id="secao-editar" hidden>
+            <h2>Editar Perfil</h2>
+            <form id="form-editar" class="card formulario" novalidate>
+                <label>Nome: 
+                    <input type="text" name="nome">
+                    <small class="erro" id="erro-nome"></small>
+                </label>
+                <label>Data Nascimento:
+                    <input type="date" name="dataNascimento">
+                    <small class="erro" id="erro-dataNascimento"></small>
+                </label>
+                <label>Localização:
+                    <input type="text" name="localizacao">
+                    <small class="erro" id="erro-localizacao"></small>
+                </label>
+                <label>Gênero:
+                    <select name="genero">
+                        <option value="">Prefiro não dizer</option>
+                        <option value="MASCULINO">Masculino</option>
+                        <option value="FEMININO">Feminino</option>
+                        <option value="OUTRO">Outro</option>
+                    </select>
+                </label>
 
-            <p id="erro-geral" class="erro"></p>
-            <p id="sucesso"></p>
-            <button type="submit">Salvar</button>
-        </form>
+                <p id="erro-geral" class="erro"></p>
+                <p id="sucesso"></p>
+                <button type="submit">Salvar</button>
+            </form>
+        </section>
 
         <h2>Meus esportes</h2>
         <ul id="lista-esportes" class="lista"></ul>
@@ -80,6 +88,7 @@
         <button id="botao-excluir" class="botao-perigo">Excluir minha conta</button>
     </main>
 
+    <script src="compartilhado/config.js"></script>
     <script src="compartilhado/sessao.js"></script>
     <script src="compartilhado/esportes.js"></script>
     <script src="perfil.js"></script>

@@ -9,13 +9,13 @@ if (usuario == null) {
     const botao = document.getElementById("botao-sair");
     botao.addEventListener("click", () => {
         sair();
-        window.location.href = "index.html"
+        window.location.href = "index.html";
     });
     carregarFeed();
 }
 
 async function carregarFeed() {
-    const resposta = await fetch(`http://localhost:8080/usuarios/${usuario.id}/feed`);
+    const resposta = await fetch(`${API}/usuarios/${usuario.id}/feed`);
     const partidas = await resposta.json();
 
     const listaPartidas = document.getElementById("lista-feed")
