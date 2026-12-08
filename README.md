@@ -19,7 +19,7 @@ O **Encontro Esportes** nasceu desse problema: um app onde as pessoas montam um 
 ## 🚧 Status do projeto
 
 - ✅ **Backend concluído:** os módulos de **perfil, busca, conexões, esportes e partidas** estão implementados e cobrem todas as histórias de usuário do [`PLANEJAMENTO.md`](PLANEJAMENTO.md).
-- 🚧 **Front-end em desenvolvimento:** já é possível criar uma conta, entrar como um usuário, gerenciar o próprio perfil e esportes, buscar pessoas com filtros, seguir e gerenciar conexões, ver na página inicial as partidas de quem você segue, criar partidas, ver os detalhes e os inscritos de cada partida (entrar, sair e cancelar) e acompanhar as partidas que criou e as que entrou. Falta o acabamento visual (novo layout com barra lateral e ajustes para celular).
+- ✅ **Front-end concluído:** é possível criar uma conta, entrar como um usuário, gerenciar o próprio perfil e esportes, buscar pessoas com filtros, seguir e gerenciar conexões, ver na página inicial as partidas de quem você segue, criar partidas, ver os detalhes e os inscritos de cada partida (entrar, sair e cancelar) e acompanhar as partidas que criou e as que entrou, com layout de barra lateral que se adapta ao celular.
 - 🗓️ **Próximas etapas:** conteinerização, deploy, CI/CD e autenticação (ver [roadmap](#-roadmap)).
 
 ## 🛠️ Tecnologias
@@ -87,7 +87,7 @@ encontro-esportes-app/
 - [x] Página inicial com as próximas partidas criadas por quem eu sigo
 - [x] Lista de inscritos de uma partida
 
-**Front-end** (em desenvolvimento)
+**Front-end**
 - [x] Lista de usuários com opção de entrar como um deles (sessão temporária até a autenticação)
 - [x] Cadastro de usuário com as mensagens de erro da API exibidas abaixo de cada campo
 - [x] Página inicial protegida (redireciona quem não entrou) com opção de sair
@@ -101,7 +101,9 @@ encontro-esportes-app/
 - [x] Criar partida, com as mensagens de erro da API em cada campo
 - [x] Detalhes da partida: dados, inscritos e o botão certo para cada usuário (entrar, sair, cancelar ou "lotada")
 - [x] Minhas partidas, separadas entre as que criei e as que entrei, com atalho para criar uma nova
-- [ ] Novo layout com barra lateral e ajustes para celular
+- [x] Página inicial com barra lateral e pesquisa de pessoas pelo nome no topo (filtros completos sob demanda)
+- [x] Perfil com totais de seguidores e seguindo (clicáveis) e formulário de edição que abre só quando pedido
+- [x] Layout responsivo: no celular, a barra lateral vira uma barra no topo
 
 ## 🗂️ Modelo de dados
 
@@ -259,7 +261,7 @@ Content-Type: application/json
 - **Listas sempre vindas da API**: o catálogo de esportes do formulário é carregado do endpoint `/esportes`, então um esporte novo no banco aparece na tela sem alterar o HTML.
 - **Confirmação antes de ações irreversíveis**: excluir a conta, remover um esporte, deixar de seguir, remover um seguidor, sair e cancelar uma partida pedem confirmação ao usuário.
 - **Proteção contra XSS no front-end**: dados digitados por usuários (nomes, local e descrição das partidas) são inseridos na tela com `textContent`, nunca com `innerHTML`, para que nenhum HTML ou script injetado seja executado.
-- **Código compartilhado entre telas**: funções usadas em várias telas (sessão do usuário, catálogo de esportes e card de partida) ficam em `frontend/compartilhado/` e são escritas uma única vez. Uma só tela de detalhes atende todas as partidas, recebendo o id pela URL (`partida.html?id=7`).
+- **Código compartilhado entre telas**: funções usadas em várias telas (sessão do usuário, catálogo de esportes e card de partida) ficam em `frontend/compartilhado/` e são escritas uma única vez. Uma só tela de detalhes atende todas as partidas, recebendo o id pela URL (`partida.html?id=7`). O endereço da API fica num único arquivo (`compartilhado/config.js`), para trocar de ambiente mudando uma linha.
 
 ## ▶️ Como rodar
 
@@ -293,7 +295,7 @@ Content-Type: application/json
 - [x] Conexões entre usuários
 - [x] Esportes do perfil
 - [x] Partidas
-- [ ] Front-end responsivo em HTML, CSS e JavaScript (em andamento)
+- [x] Front-end responsivo em HTML, CSS e JavaScript
 - [ ] Conteinerização com Docker e Docker Compose
 - [ ] Deploy
 - [ ] CI/CD com GitHub Actions (testes automatizados e deploy contínuo)
