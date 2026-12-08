@@ -60,4 +60,10 @@ public class PartidaController {
         List<PartidaResponse> partidas = partidaService.feed(usuarioId);
         return ResponseEntity.status(HttpStatus.OK).body(partidas);
     }
+
+    @GetMapping("/partidas/{partidaId}")
+    public ResponseEntity<PartidaResponse> buscarPartida(@PathVariable Long partidaId) {
+        PartidaResponse partida = partidaService.buscarPorId(partidaId);
+        return ResponseEntity.status(HttpStatus.OK).body(partida);
+    }
 }

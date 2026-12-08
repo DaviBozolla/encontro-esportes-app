@@ -157,4 +157,11 @@ public class PartidaService {
 
         return response;
     }
+
+    public PartidaResponse buscarPorId(Long partidaId) {
+        PartidaEntity partidaEntity = partidaRepository.findById(partidaId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Partida não encontrada"));
+
+        return PartidaResponse.de(partidaEntity, participacaoRepository.countByPartidaId(partidaEntity.getId()));
+    }
 }
