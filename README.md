@@ -6,6 +6,7 @@
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen)
 ![MySQL](https://img.shields.io/badge/MySQL-8.4-blue)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-puro-F7DF1E?logo=javascript&logoColor=black)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
@@ -20,7 +21,8 @@ O **Encontro Esportes** nasceu desse problema: um app onde as pessoas montam um 
 
 - ✅ **Backend concluído:** os módulos de **perfil, busca, conexões, esportes e partidas** estão implementados e cobrem todas as histórias de usuário do [`PLANEJAMENTO.md`](PLANEJAMENTO.md).
 - ✅ **Front-end concluído:** é possível criar uma conta, entrar como um usuário, gerenciar o próprio perfil e esportes, buscar pessoas com filtros, seguir e gerenciar conexões, ver na página inicial as partidas de quem você segue, criar partidas, ver os detalhes e os inscritos de cada partida (entrar, sair e cancelar) e acompanhar as partidas que criou e as que entrou, com layout de barra lateral que se adapta ao celular.
-- 🗓️ **Próximas etapas:** conteinerização, deploy, CI/CD e autenticação (ver [roadmap](#-roadmap)).
+- ✅ **Conteinerização concluída:** a API e o MySQL sobem juntos com um único comando (`docker compose up`).
+- 🗓️ **Próximas etapas:** deploy, CI/CD e autenticação (ver [roadmap](#-roadmap)).
 
 ## 🛠️ Tecnologias
 
@@ -36,6 +38,10 @@ O **Encontro Esportes** nasceu desse problema: um app onde as pessoas montam um 
 - **HTML5** e **CSS3** (variáveis CSS, Flexbox, layout responsivo)
 - **JavaScript puro**, sem frameworks
 
+**Infraestrutura**
+- **Docker** (imagem da API com build multi-stage)
+- **Docker Compose** (API + MySQL, com volume e healthcheck)
+
 **Ferramentas**
 - **Postman** (testes manuais da API)
 - **VS Code** com **Live Server** (desenvolvimento do front-end)
@@ -46,6 +52,7 @@ O **Encontro Esportes** nasceu desse problema: um app onde as pessoas montam um 
 ```
 encontro-esportes-app/
 ├── backend/                  API REST em Spring Boot
+│   ├── Dockerfile            receita da imagem da API (build em duas etapas)
 │   └── src/main/java/com/davi/encontro_esportes/
 │       ├── config/           configuração de CORS
 │       ├── controller/       recebe as requisições HTTP
@@ -57,6 +64,7 @@ encontro-esportes-app/
 ├── frontend/                 front-end em HTML, CSS e JavaScript
 │   ├── compartilhado/        estilos e scripts usados por todas as telas
 │   └── *.html / *.css / *.js uma trinca de arquivos por tela
+├── compose.yaml              sobe a API e o MySQL juntos
 ├── PLANEJAMENTO.md           épicos e histórias de usuário
 └── README.md
 ```
@@ -262,12 +270,31 @@ Content-Type: application/json
 - **Confirmação antes de ações irreversíveis**: excluir a conta, remover um esporte, deixar de seguir, remover um seguidor, sair e cancelar uma partida pedem confirmação ao usuário.
 - **Proteção contra XSS no front-end**: dados digitados por usuários (nomes, local e descrição das partidas) são inseridos na tela com `textContent`, nunca com `innerHTML`, para que nenhum HTML ou script injetado seja executado.
 - **Código compartilhado entre telas**: funções usadas em várias telas (sessão do usuário, catálogo de esportes e card de partida) ficam em `frontend/compartilhado/` e são escritas uma única vez. Uma só tela de detalhes atende todas as partidas, recebendo o id pela URL (`partida.html?id=7`). O endereço da API fica num único arquivo (`compartilhado/config.js`), para trocar de ambiente mudando uma linha.
+- **Docker com build em duas etapas**: a primeira etapa compila o projeto com JDK e Maven; a imagem final leva só o Java de execução (JRE) e o `.jar`, ficando menor e sem ferramentas de compilação. As dependências são baixadas antes de copiar o código-fonte, para aproveitar o cache do Docker a cada novo build. No Compose, a API só sobe depois que o MySQL passa no healthcheck, os dados ficam num volume (sobrevivem à recriação dos contêineres) e a senha do banco vem de um arquivo `.env` fora do Git. O `application.yaml` não muda: o endereço do banco é sobrescrito por variável de ambiente.
 
 ## ▶️ Como rodar
 
+### Opção 1: com Docker (recomendado)
+
+**Pré-requisito:** Docker com o Docker Compose (por exemplo, Docker Desktop).
+
+1. Na raiz do projeto, crie um arquivo `.env` com a senha que o MySQL do contêiner vai usar:
+   ```bash
+   DB_PASSWORD=escolha-uma-senha
+   ```
+2. Suba a API e o banco:
+   ```bash
+   docker compose up -d --build
+   ```
+3. A API estará disponível em `http://localhost:8080` (o MySQL do contêiner fica exposto na porta `3307`, para não conflitar com um MySQL local). Para desligar: `docker compose down` (os dados continuam no volume).
+
+Depois, rode o front-end como descrito abaixo.
+
+### Opção 2: sem Docker
+
 **Pré-requisitos:** Java 21, MySQL 8 e um editor com servidor local para o front-end (por exemplo, VS Code com a extensão Live Server).
 
-### Backend
+#### Backend
 
 1. Crie o banco de dados:
    ```sql
@@ -296,7 +323,7 @@ Content-Type: application/json
 - [x] Esportes do perfil
 - [x] Partidas
 - [x] Front-end responsivo em HTML, CSS e JavaScript
-- [ ] Conteinerização com Docker e Docker Compose
+- [x] Conteinerização com Docker e Docker Compose
 - [ ] Deploy
 - [ ] CI/CD com GitHub Actions (testes automatizados e deploy contínuo)
 - [ ] Autenticação e autorização com Spring Security
