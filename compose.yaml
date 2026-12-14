@@ -1,11 +1,10 @@
 services:
   db:
     image: mysql:8.4
+    restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
       MYSQL_DATABASE: encontro_esportes
-    ports: 
-      - "3307:3306"
     volumes:
       - dados-mysql:/var/lib/mysql
     healthcheck:
@@ -15,14 +14,23 @@ services:
       retries: 10
   api:
     build: ./backend
-    ports: 
-      - "8080:8080"
+    restart: unless-stopped
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/encontro_esportes
       DB_PASSWORD: ${DB_PASSWORD}
     depends_on:
       db:
         condition: service_healthy
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+     - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api 
 
 volumes:
   dados-mysql:

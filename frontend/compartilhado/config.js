@@ -1,1 +1,1 @@
-const API = "http://localhost:8080";
+const API = location.port === "5500" ? "http://localhost:8080" : "/api";
