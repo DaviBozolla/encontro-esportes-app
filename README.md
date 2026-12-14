@@ -21,8 +21,11 @@ O **Encontro Esportes** nasceu desse problema: um app onde as pessoas montam um 
 
 - ✅ **Backend concluído:** os módulos de **perfil, busca, conexões, esportes e partidas** estão implementados e cobrem todas as histórias de usuário do [`PLANEJAMENTO.md`](PLANEJAMENTO.md).
 - ✅ **Front-end concluído:** é possível criar uma conta, entrar como um usuário, gerenciar o próprio perfil e esportes, buscar pessoas com filtros, seguir e gerenciar conexões, ver na página inicial as partidas de quem você segue, criar partidas, ver os detalhes e os inscritos de cada partida (entrar, sair e cancelar) e acompanhar as partidas que criou e as que entrou, com layout de barra lateral que se adapta ao celular.
-- ✅ **Conteinerização concluída:** a API e o MySQL sobem juntos com um único comando (`docker compose up`).
-- 🗓️ **Próximas etapas:** deploy, CI/CD e autenticação (ver [roadmap](#-roadmap)).
+- ✅ **Conteinerização concluída:** o front-end, a API e o MySQL sobem juntos com um único comando (`docker compose up`).
+- ✅ **Deploy concluído:** o app está no ar em uma VM Linux na Azure.
+- 🌐 **Demo online:** http://SEU_IP
+- ⚠️ **Versão de demonstração:** ainda não há autenticação (qualquer pessoa pode agir como outro usuário). Use apenas dados fictícios. O login com Spring Security está no roadmap.
+- 🗓️ **Próximas etapas:** CI/CD e autenticação (ver [roadmap](#-roadmap)).
 
 ## 🛠️ Tecnologias
 
@@ -40,7 +43,13 @@ O **Encontro Esportes** nasceu desse problema: um app onde as pessoas montam um 
 
 **Infraestrutura**
 - **Docker** (imagem da API com build multi-stage)
-- **Docker Compose** (API + MySQL, com volume e healthcheck)
+- **Docker Compose** (nginx + API + MySQL, com volume e healthcheck)
+- **nginx** (serve o front-end e faz proxy reverso para a API)
+- **Microsoft Azure** (VM Ubuntu 24.04 administrada via SSH)
+- **Linux** (configuração do servidor: SSH com chaves, firewall `ufw`, swap, `systemd`)
+
+**Segurança**
+- **BCrypt** (`spring-security-crypto`) para guardar as senhas como hash
 
 **Ferramentas**
 - **Postman** (testes manuais da API)
@@ -54,7 +63,7 @@ encontro-esportes-app/
 ├── backend/                  API REST em Spring Boot
 │   ├── Dockerfile            receita da imagem da API (build em duas etapas)
 │   └── src/main/java/com/davi/encontro_esportes/
-│       ├── config/           configuração de CORS
+│       ├── config/           configuração de CORS e do hash de senhas
 │       ├── controller/       recebe as requisições HTTP
 │       ├── service/          regras de negócio
 │       ├── repository/       acesso ao banco (Spring Data JPA)
@@ -64,7 +73,9 @@ encontro-esportes-app/
 ├── frontend/                 front-end em HTML, CSS e JavaScript
 │   ├── compartilhado/        estilos e scripts usados por todas as telas
 │   └── *.html / *.css / *.js uma trinca de arquivos por tela
-├── compose.yaml              sobe a API e o MySQL juntos
+├── nginx/
+│   └── default.conf          entrega o front-end e repassa /api/ para a API
+├── compose.yaml              sobe nginx, API e MySQL juntos
 ├── PLANEJAMENTO.md           épicos e histórias de usuário
 └── README.md
 ```
@@ -271,6 +282,8 @@ Content-Type: application/json
 - **Proteção contra XSS no front-end**: dados digitados por usuários (nomes, local e descrição das partidas) são inseridos na tela com `textContent`, nunca com `innerHTML`, para que nenhum HTML ou script injetado seja executado.
 - **Código compartilhado entre telas**: funções usadas em várias telas (sessão do usuário, catálogo de esportes e card de partida) ficam em `frontend/compartilhado/` e são escritas uma única vez. Uma só tela de detalhes atende todas as partidas, recebendo o id pela URL (`partida.html?id=7`). O endereço da API fica num único arquivo (`compartilhado/config.js`), para trocar de ambiente mudando uma linha.
 - **Docker com build em duas etapas**: a primeira etapa compila o projeto com JDK e Maven; a imagem final leva só o Java de execução (JRE) e o `.jar`, ficando menor e sem ferramentas de compilação. As dependências são baixadas antes de copiar o código-fonte, para aproveitar o cache do Docker a cada novo build. No Compose, a API só sobe depois que o MySQL passa no healthcheck, os dados ficam num volume (sobrevivem à recriação dos contêineres) e a senha do banco vem de um arquivo `.env` fora do Git. O `application.yaml` não muda: o endereço do banco é sobrescrito por variável de ambiente.
+- **Deploy em VM Linux com nginx na frente**: a VM Ubuntu na Azure foi configurada do zero via SSH (chaves ed25519, firewall `ufw`, swap, Docker Engine). Só a porta 80 fica aberta: o nginx entrega o front e repassa `/api/` para a API pela rede interna do Docker, então a API e o MySQL não ficam expostos à internet. Os contêineres usam `restart: unless-stopped` para voltar sozinhos se o servidor reiniciar. Como front e API ficam na mesma origem, não é preciso liberar CORS para o endereço de produção; o nginx repassa o cabeçalho `Host` original para o Spring não confundir os POSTs com requisições de outra origem. O `config.js` escolhe o endereço da API sozinho: `http://localhost:8080` no Live Server e `/api` em produção.
+- **Senhas com hash BCrypt**: a senha nunca é guardada como foi digitada. O BCrypt gera um hash irreversível, com sal aleatório (duas senhas iguais geram hashes diferentes) e propositalmente lento, para dificultar ataques de força bruta.
 
 ## ▶️ Como rodar
 
@@ -282,13 +295,13 @@ Content-Type: application/json
    ```bash
    DB_PASSWORD=escolha-uma-senha
    ```
-2. Suba a API e o banco:
+2. Suba tudo (nginx, API e banco):
    ```bash
    docker compose up -d --build
    ```
-3. A API estará disponível em `http://localhost:8080` (o MySQL do contêiner fica exposto na porta `3307`, para não conflitar com um MySQL local). Para desligar: `docker compose down` (os dados continuam no volume).
+3. Abra `http://localhost` no navegador. O nginx entrega o front-end e repassa as chamadas de `/api/` para a API; a API e o MySQL não ficam expostos fora do Docker. Para desligar: `docker compose down` (os dados continuam no volume).
 
-Depois, rode o front-end como descrito abaixo.
+Nesta opção não é preciso rodar o front-end separadamente.
 
 ### Opção 2: sem Docker
 
@@ -324,7 +337,7 @@ Depois, rode o front-end como descrito abaixo.
 - [x] Partidas
 - [x] Front-end responsivo em HTML, CSS e JavaScript
 - [x] Conteinerização com Docker e Docker Compose
-- [ ] Deploy
+- [x] Deploy (VM na Azure com nginx como proxy reverso)
 - [ ] CI/CD com GitHub Actions (testes automatizados e deploy contínuo)
 - [ ] Autenticação e autorização com Spring Security
 
