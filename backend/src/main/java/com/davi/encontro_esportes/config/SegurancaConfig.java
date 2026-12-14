@@ -1,0 +1,15 @@
+package com.davi.encontro_esportes.config;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+
+@Configuration
+public class SegurancaConfig {
+    @Bean
+    public PasswordEncoder criaEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}

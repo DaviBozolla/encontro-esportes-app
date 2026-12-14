@@ -9,6 +9,7 @@ import com.davi.encontro_esportes.entity.UsuarioEntity;
 import com.davi.encontro_esportes.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -26,6 +27,7 @@ public class UsuarioService {
     private final UsuarioEsporteRepository usuarioEsporteRepository;
     private final PartidaRepository partidaRepository;
     private final ParticipacaoRepository participacaoRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public UsuarioResponse cadastrar(CadastroUsuarioRequest request) {
         if (usuarioRepository.existsByEmail(request.email())) {
@@ -37,7 +39,7 @@ public class UsuarioService {
         usuario.setDataNascimento(request.dataNascimento());
         usuario.setLocalizacao(request.localizacao());
         usuario.setEmail(request.email());
-        usuario.setSenha(request.senha());
+        usuario.setSenha(passwordEncoder.encode(request.senha()));
         usuario.setGenero(request.genero());
 
         return UsuarioResponse.de(usuarioRepository.save(usuario));
