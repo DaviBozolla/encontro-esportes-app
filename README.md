@@ -3,6 +3,7 @@
 > Aplicação web full stack (API REST + front-end) para encontrar parceiros e fechar times para praticar esportes.
 
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+[![CI](https://github.com/DaviBozolla/encontro-esportes-app/actions/workflows/ci.yml/badge.svg)](https://github.com/DaviBozolla/encontro-esportes-app/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen)
 ![MySQL](https://img.shields.io/badge/MySQL-8.4-blue)
@@ -23,7 +24,7 @@ O **Encontro Esportes** nasceu desse problema: um app onde as pessoas montam um 
 - ✅ **Front-end concluído:** é possível criar uma conta, entrar como um usuário, gerenciar o próprio perfil e esportes, buscar pessoas com filtros, seguir e gerenciar conexões, ver na página inicial as partidas de quem você segue, criar partidas, ver os detalhes e os inscritos de cada partida (entrar, sair e cancelar) e acompanhar as partidas que criou e as que entrou, com layout de barra lateral que se adapta ao celular.
 - ✅ **Conteinerização concluída:** o front-end, a API e o MySQL sobem juntos com um único comando (`docker compose up`).
 - ✅ **Deploy concluído:** o app está no ar em uma VM Linux na Azure.
-- 🌐 **Demo online:** http://SEU_IP
+- 🌐 **Demo online:** http://52.162.181.164
 - ⚠️ **Versão de demonstração:** ainda não há autenticação (qualquer pessoa pode agir como outro usuário). Use apenas dados fictícios. O login com Spring Security está no roadmap.
 - 🗓️ **Próximas etapas:** CI/CD e autenticação (ver [roadmap](#-roadmap)).
 

@@ -1,0 +1,47 @@
+name: CI
+
+# quando roda
+on: 
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  testes:
+    # em qual máquina roda
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.4 
+        env: 
+          MYSQL_ROOT_PASSWORD: senha_do_ci
+          MYSQL_DATABASE: encontro_esportes
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      - name: Instalar o Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Compilar e rodar os testes 
+        run: ./mvnw -B verify 
+        env:
+          DB_PASSWORD: senha_do_ci
