@@ -39,7 +39,7 @@ public class UsuarioService {
         usuario.setDataNascimento(request.dataNascimento());
         usuario.setLocalizacao(request.localizacao());
         usuario.setEmail(request.email());
-        usuario.setSenha(request.senha());
+        usuario.setSenha(passwordEncoder.encode(request.senha()));
         usuario.setGenero(request.genero());
 
         return UsuarioResponse.de(usuarioRepository.save(usuario));
