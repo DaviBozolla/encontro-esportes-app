@@ -66,3 +66,25 @@ jobs:
 
       - name: Enviar para o GHCR
         run: docker push --all-tags ghcr.io/davibozolla/encontro-esportes-api
+
+  deploy:
+    needs: imagem
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Preparar a chave SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VM_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.VM_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Atualizar o site na VM
+        run: |
+          ssh ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }} "
+            cd ~/encontro-esportes-app &&
+            git pull &&
+            docker compose pull api &&
+            docker compose up -d --no-build &&
+            docker image prune -f
+          "
