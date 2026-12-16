@@ -13,6 +13,7 @@ services:
       timeout: 5s
       retries: 10
   api:
+    image: ghcr.io/davibozolla/encontro-esportes-api:latest
     build: ./backend
     restart: unless-stopped
     environment:
