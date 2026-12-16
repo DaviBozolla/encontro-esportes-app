@@ -45,3 +45,24 @@ jobs:
         run: ./mvnw -B verify 
         env:
           DB_PASSWORD: senha_do_ci
+  
+  imagem:
+    needs: testes
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      - name: Login no GHCR 
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Montar a imagem
+        run: docker build -t ghcr.io/davibozolla/encontro-esportes-api:latest -t ghcr.io/davibozolla/encontro-esportes-api:${{ github.sha }} ./backend
+
+      - name: Enviar para o GHCR
+        run: docker push --all-tags ghcr.io/davibozolla/encontro-esportes-api
