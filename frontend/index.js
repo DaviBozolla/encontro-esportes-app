@@ -1,24 +1,28 @@
-async function carregarUsuarios() {
-    const resposta = await fetch(`${API}/usuarios`);
-    const usuarios = await resposta.json();
-    
-    const listaUsuarios = document.getElementById("lista-usuarios");
-    for (const usuario of usuarios) {
-        const item = document.createElement("li");
-        item.className = "card";
-        item.textContent = usuario.nome;
-        const botao = document.createElement("button");
-        botao.textContent = "Entrar";
-        botao.addEventListener("click", () => {
-            entrarComo(usuario.id, usuario.nome);
-            window.location.href = "inicio.html";
-        });
-        item.appendChild(botao);
-        listaUsuarios.appendChild(item);
+async function fazerLogin(email, senha) {
+    const resposta = await fetch(`${API}/auth/login`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({email: email, senha: senha})
+    });
+
+    if (!resposta.ok) {
+        document.getElementById("erro-login").textContent = "E-mail ou senha inválidos";
+        return;
     }
+
+    const corpo = await resposta.json();
+    guardarToken(corpo.token);
+    entrarComo(corpo.id, corpo.nome);
+    window.location.href = "inicio.html";
 }
 
-carregarUsuarios();
+const formLogin = document.getElementById("form-login");
+formLogin.addEventListener("submit", async(evento) => {
+    evento.preventDefault();
+
+    const dados = Object.fromEntries(new FormData(formLogin));
+    await fazerLogin(dados.email, dados.senha);
+})
 
 const formCadastro = document.getElementById("form-cadastro");
 formCadastro.addEventListener("submit", async (evento) => {
@@ -42,8 +46,7 @@ formCadastro.addEventListener("submit", async (evento) => {
     }
 
     if (resposta.ok) {
-        entrarComo(corpo.id, corpo.nome);
-        window.location.href = "inicio.html";
+        await fazerLogin(dados.email, dados.senha);
         return;
     }
 

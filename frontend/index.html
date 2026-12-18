@@ -9,7 +9,19 @@
 <body>
     <main class="container">
         <h1>Encontro Esportes</h1>
-        <ul id="lista-usuarios" class="lista"></ul>
+        
+        <h2>Entrar</h2>
+        <form id="form-login" class="card formulario" novalidate>
+            <label>E-mail:
+                <input type="email" name="email">
+            </label>
+            <label>Senha:
+                <input type="password" name="senha">
+            </label>
+
+            <p id="erro-login" class="erro"></p>
+            <button type="submit">Entrar</button>
+        </form>
 
         <h2>Criar Conta</h2>
         <form id="form-cadastro" class="card formulario" novalidate>

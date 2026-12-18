@@ -16,7 +16,7 @@ if (usuario == null) {
 }
 
 async function carregarSeguindo() {
-    const resposta = await fetch(`${API}/usuarios/${usuario.id}/seguindo`);
+    const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/seguindo`);
     const seguindo = await resposta.json();
 
     const listaSeguindo = document.getElementById("lista-seguindo");
@@ -47,7 +47,7 @@ async function carregarSeguindo() {
                 return;
             }
 
-            const resposta = await fetch(`${API}/usuarios/${usuario.id}/seguindo/${pessoaSeguida.id}`, {
+            const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/seguindo/${pessoaSeguida.id}`, {
                 method: "DELETE"
             });
 
@@ -59,7 +59,7 @@ async function carregarSeguindo() {
 }
 
 async function carregarSeguidores() {
-    const resposta = await fetch(`${API}/usuarios/${usuario.id}/seguidores`);
+    const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/seguidores`);
     const seguidores = await resposta.json();
 
     const listaSeguidores = document.getElementById("lista-seguidores");
@@ -91,7 +91,7 @@ async function carregarSeguidores() {
                 return;
             }
 
-            const resposta = await fetch(`${API}/usuarios/${usuario.id}/seguidores/${seguidor.id}`, {
+            const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/seguidores/${seguidor.id}`, {
                 method: "DELETE"
             });
             

@@ -32,7 +32,7 @@ formEditar.addEventListener("submit", async (evento) => {
         dados.genero = null;
     }
 
-    const resposta = await fetch(`${API}/usuarios/${usuario.id}`, {
+    const resposta = await apiFetch(`${API}/usuarios/${usuario.id}`, {
         method: "PUT",
         headers: {"Content-Type" : "application/json"},
         body: JSON.stringify(dados)
@@ -67,7 +67,7 @@ botaoExcluir.addEventListener("click", async () => {
         return;
     }
 
-    const resposta = await fetch(`${API}/usuarios/${usuario.id}`, {
+    const resposta = await apiFetch(`${API}/usuarios/${usuario.id}`, {
         method: "DELETE"
     });
 
@@ -87,7 +87,7 @@ formEsporte.addEventListener("submit", async (evento) => {
         }
     }
 
-    const resposta = await fetch(`${API}/usuarios/${usuario.id}/esportes`, {
+    const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/esportes`, {
         method: "POST",
         headers: {"Content-Type" : "application/json"},
         body: JSON.stringify(dados)
@@ -116,7 +116,7 @@ formEsporte.addEventListener("submit", async (evento) => {
 })
 
 async function carregarPerfil() {
-    const resposta = await fetch(`${API}/usuarios/${usuario.id}`);
+    const resposta = await apiFetch(`${API}/usuarios/${usuario.id}`);
     const perfil = await resposta.json();
 
     document.getElementById("perfil-nome").textContent = perfil.nome;
@@ -142,7 +142,7 @@ async function carregarPerfil() {
 }
 
 async function carregarEsportes() {
-    const resposta = await fetch(`${API}/usuarios/${usuario.id}/esportes`);
+    const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/esportes`);
     const esportes = await resposta.json();
 
     const listaEsportes = document.getElementById("lista-esportes");
@@ -167,7 +167,7 @@ async function carregarEsportes() {
                 return;
             }
 
-            const resposta = await fetch(`${API}/usuarios/${usuario.id}/esportes/${esporte.esporteId}`, {
+            const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/esportes/${esporte.esporteId}`, {
                 method: "DELETE"
             });
 
@@ -182,10 +182,10 @@ async function carregarEsportes() {
 }
 
 async function carregarTotais() {
-    const respostaSeguidores = await fetch(`${API}/usuarios/${usuario.id}/seguidores`);
+    const respostaSeguidores = await apiFetch(`${API}/usuarios/${usuario.id}/seguidores`);
     const seguidores = await respostaSeguidores.json();
 
-    const respostaSeguindo = await fetch(`${API}/usuarios/${usuario.id}/seguindo`);
+    const respostaSeguindo = await apiFetch(`${API}/usuarios/${usuario.id}/seguindo`);
     const seguindo = await respostaSeguindo.json();
 
     document.getElementById("total-seguidores").textContent = seguidores.length;

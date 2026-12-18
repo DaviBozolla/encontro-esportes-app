@@ -15,7 +15,27 @@ function usuarioLogado() {
     }
 }
 
+function guardarToken(token) {
+    localStorage.setItem("token", token);
+}
+
 function sair() {
     localStorage.removeItem("usuarioId");
     localStorage.removeItem("usuarioNome");
+    localStorage.removeItem("token");
+}
+
+async function apiFetch(url, opcoes = {}) {
+    const token = localStorage.getItem("token");
+    opcoes.headers = {
+        ...opcoes.headers,
+        "Authorization": `Bearer ${token}`
+    };
+
+    const resposta = await fetch(url, opcoes);
+    if (resposta.status === 401) {
+        sair();
+        window.location.href = "index.html";
+    }
+    return resposta;
 }

@@ -15,7 +15,7 @@ if (usuario === null) {
 }
 
 async function carregarPartidas() {
-    const resposta = await fetch(`${API}/usuarios/${usuario.id}/partidas`);
+    const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/partidas`);
     const partidas = await resposta.json();
 
     const listaCriadas = document.getElementById("lista-criadas");
