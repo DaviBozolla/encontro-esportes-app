@@ -28,6 +28,6 @@ public class AuthService {
         }
 
         String token = tokenService.gerar(usuario);
-        return new LoginResponse(token);
+        return new LoginResponse(token, usuario.getId(), usuario.getNome());
     }
 }

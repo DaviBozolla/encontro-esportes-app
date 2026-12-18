@@ -17,7 +17,7 @@ formPartida.addEventListener("submit", async (evento) => {
         }
     }
 
-    const resposta = await fetch(`${API}/usuarios/${usuario.id}/partidas`, {
+    const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/partidas`, {
         method: "POST",
         headers: {"Content-Type" : "application/json"},
         body: JSON.stringify(dados)

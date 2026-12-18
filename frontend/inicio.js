@@ -15,7 +15,7 @@ if (usuario == null) {
 }
 
 async function carregarFeed() {
-    const resposta = await fetch(`${API}/usuarios/${usuario.id}/feed`);
+    const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/feed`);
     const partidas = await resposta.json();
 
     const listaPartidas = document.getElementById("lista-feed")

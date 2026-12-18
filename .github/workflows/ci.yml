@@ -45,6 +45,7 @@ jobs:
         run: ./mvnw -B verify 
         env:
           DB_PASSWORD: senha_do_ci
+          JWT_SECRET: segredo-falso-so-para-os-testes-do-ci-123
   
   imagem:
     needs: testes
@@ -87,4 +88,4 @@ jobs:
             docker compose pull api &&
             docker compose up -d --no-build &&
             docker image prune -f
-          "
+          " 

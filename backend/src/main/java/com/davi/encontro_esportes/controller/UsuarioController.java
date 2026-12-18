@@ -1,5 +1,6 @@
 package com.davi.encontro_esportes.controller;
 
+import com.davi.encontro_esportes.config.PermissaoConfig;
 import com.davi.encontro_esportes.dto.AtualizarUsuarioRequest;
 import com.davi.encontro_esportes.dto.CadastroUsuarioRequest;
 import com.davi.encontro_esportes.dto.UsuarioResponse;
@@ -9,6 +10,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,33 +25,28 @@ public class UsuarioController {
 
     @PostMapping
     public ResponseEntity<UsuarioResponse> cadastrar(@Valid @RequestBody CadastroUsuarioRequest usuario) {
-
         UsuarioResponse novoUsuario = usuarioService.cadastrar(usuario);
-
         return ResponseEntity.status(HttpStatus.CREATED).body(novoUsuario);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioResponse> buscarPorId(@PathVariable Long id) {
         UsuarioResponse usuarioEncontrado = usuarioService.buscarPorId(id);
-
         return ResponseEntity.status(HttpStatus.OK).body(usuarioEncontrado);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UsuarioResponse> atualizar(@PathVariable Long id,
+    public ResponseEntity<UsuarioResponse> atualizar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt,
                                                      @Valid @RequestBody AtualizarUsuarioRequest usuario) {
-
+        PermissaoConfig.garantirDono(id, jwt);
         UsuarioResponse usuarioAtualizado = usuarioService.atualizar(id, usuario);
-
         return ResponseEntity.status(HttpStatus.OK).body(usuarioAtualizado);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> remover(@PathVariable Long id) {
-
+    public ResponseEntity<Void> remover(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
+        PermissaoConfig.garantirDono(id, jwt);
         usuarioService.remover(id);
-
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
@@ -63,7 +61,6 @@ public class UsuarioController {
                                                         ){
         List<UsuarioResponse> usuariosEncontrados = usuarioService.buscar(nome, genero, localizacao, idadeMin,
                 idadeMax, usuarioId, esporteId);
-
         return ResponseEntity.status(HttpStatus.OK).body(usuariosEncontrados);
     }
 }

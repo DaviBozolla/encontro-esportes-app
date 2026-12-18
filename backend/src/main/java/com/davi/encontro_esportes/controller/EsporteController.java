@@ -1,5 +1,6 @@
 package com.davi.encontro_esportes.controller;
 
+import com.davi.encontro_esportes.config.PermissaoConfig;
 import com.davi.encontro_esportes.dto.AdicionarEsporteRequest;
 import com.davi.encontro_esportes.dto.EsporteResponse;
 import com.davi.encontro_esportes.dto.UsuarioEsporteResponse;
@@ -8,6 +9,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,8 +28,9 @@ public class EsporteController {
     }
 
     @PostMapping("/usuarios/{usuarioId}/esportes")
-    public ResponseEntity<UsuarioEsporteResponse> adicionarEsporte (@PathVariable Long usuarioId,
+    public ResponseEntity<UsuarioEsporteResponse> adicionarEsporte (@PathVariable Long usuarioId,@AuthenticationPrincipal Jwt jwt,
                                                                     @Valid @RequestBody AdicionarEsporteRequest request) {
+        PermissaoConfig.garantirDono(usuarioId, jwt);
         UsuarioEsporteResponse esporte = esporteService.adicionar(usuarioId, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(esporte);
     }
@@ -38,7 +42,9 @@ public class EsporteController {
     }
 
     @DeleteMapping("/usuarios/{usuarioId}/esportes/{esporteId}")
-    public ResponseEntity<Void> remover(@PathVariable Long usuarioId, @PathVariable Long esporteId) {
+    public ResponseEntity<Void> remover(@PathVariable Long usuarioId, @PathVariable Long esporteId,
+                                        @AuthenticationPrincipal Jwt jwt) {
+        PermissaoConfig.garantirDono(usuarioId, jwt);
         esporteService.remover(usuarioId, esporteId);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }

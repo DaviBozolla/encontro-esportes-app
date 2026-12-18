@@ -47,7 +47,7 @@ async function buscar() {
     }   
     parametros.append("usuarioId", usuario.id);
 
-    const resposta = await fetch(`${API}/usuarios?${parametros}`);
+    const resposta = await apiFetch(`${API}/usuarios?${parametros}`);
     const corpo = await resposta.json();
 
     document.getElementById("erro-busca").textContent = "";
@@ -59,7 +59,7 @@ async function buscar() {
         return;   
     }
 
-    const respostaSeguindo = await fetch(`${API}/usuarios/${usuario.id}/seguindo`);
+    const respostaSeguindo = await apiFetch(`${API}/usuarios/${usuario.id}/seguindo`);
     const seguindo = await respostaSeguindo.json();
 
     const idsSeguindo = [];
@@ -87,7 +87,7 @@ async function buscar() {
 
         botaoSeguir.addEventListener("click", async (evento) => {
 
-        const resposta = await fetch(`${API}/usuarios/${usuario.id}/seguindo/${pessoa.id}`, {
+        const resposta = await apiFetch(`${API}/usuarios/${usuario.id}/seguindo/${pessoa.id}`, {
             method: "POST",
         });
 
